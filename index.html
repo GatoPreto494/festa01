@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniversário do Henry Benício</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Balsamiq+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e6f2ff;
+        }
+        .balsamiq-font { font-family: 'Balsamiq Sans', cursive; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #2b6cb0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1a3b58; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden max-w-2xl w-full">
+        <div class="p-8 md:p-12 text-center text-[#1a3b58] relative">
+            <h1 class="text-4xl md:text-5xl font-bold balsamiq-font leading-tight mb-2">
+                FAZENDINHA DO HENRY BENÍCIO
+            </h1>
+            <p class="text-lg md:text-xl font-semibold mb-4">
+                Venha comemorar comigo o meu aniversário de 02 anos!
+            </p>
+            <div class="bg-[#4299e1] text-white p-4 rounded-xl shadow-md inline-block">
+                <p class="text-xl md:text-2xl font-bold">13 de setembro, às 16:00</p>
+                <p class="text-md md:text-lg">Chácara Yasmine</p>
+            </div>
+            <p class="mt-4 text-md md:text-lg font-semibold">Esperamos por você!</p>
+        </div>
+
+        <div class="p-8 md:p-12 text-center bg-[#f2faff] border-t-2 border-[#4299e1]">
+            <h2 class="text-3xl font-bold text-[#1a3b58] mb-4 balsamiq-font">Confirmar Presença</h2>
+            <p class="text-gray-600 mb-6">Por favor, preencha seu nome e de quem mais for com você para nos ajudar na organização.</p>
+            
+            <div class="flex flex-col items-center justify-center bg-[#f0f9ff] border-2 border-[#4299e1] text-[#1a3b58] p-4 rounded-lg shadow-inner mb-6">
+                <div class="flex items-center mb-2">
+                    <i class="ph ph-hand-waving text-2xl mr-3"></i>
+                    <span class="font-bold">Pedimos a colaboração para trazer um Kit Churrasco e Refrigerante!</span>
+                </div>
+                <div class="flex items-center text-red-600">
+                    <i class="ph ph-x-circle text-2xl mr-3"></i>
+                    <span class="font-bold">Proibido Bebida Alcoólica</span>
+                </div>
+            </div>
+
+            <form id="confirmForm" class="space-y-4">
+                <div>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                            <i class="ph ph-user text-gray-400"></i>
+                        </span>
+                        <input type="text" id="guestName" name="guestName" placeholder="Seu Nome Completo" required
+                               class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#4299e1] focus:border-transparent transition-colors duration-200">
+                    </div>
+                </div>
+
+                <div id="additionalGuestsContainer" class="space-y-3">
+                    <p class="text-gray-500 font-medium text-left">Acompanhantes:</p>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                            <i class="ph ph-users text-gray-400"></i>
+                        </span>
+                        <input type="text" name="additionalGuest[]" placeholder="Nome do acompanhante (pai, mãe, etc)"
+                               class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#4299e1] focus:border-transparent transition-colors duration-200">
+                    </div>
+                </div>
+
+                <button type="button" id="addGuestBtn"
+                        class="w-full flex items-center justify-center p-3 text-sm font-semibold rounded-lg bg-[#90cdf4] text-[#1a3b58] hover:bg-[#4299e1] hover:text-white transition-colors duration-200 shadow-md">
+                    <i class="ph ph-plus-circle mr-2"></i> Adicionar mais acompanhantes
+                </button>
+
+                <button type="submit"
+                        class="w-full p-4 mt-6 text-xl font-bold rounded-lg bg-[#4299e1] text-white hover:bg-[#2b6cb0] transition-colors duration-200 shadow-lg transform hover:scale-105">
+                    Confirmar Presença
+                </button>
+            </form>
+            
+            <div id="messageModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center hidden">
+                <div class="bg-white rounded-lg shadow-xl p-8 max-w-sm w-full transform transition-all scale-95 duration-300">
+                    <h3 id="modalTitle" class="text-2xl font-bold text-gray-800 mb-4"></h3>
+                    <p id="modalMessage" class="text-gray-600 mb-6"></p>
+                    <button id="closeModalBtn" class="w-full p-3 bg-[#4299e1] text-white rounded-lg hover:bg-[#2b6cb0] transition-colors duration-200">Fechar</button>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-left">
+                <h3 class="text-2xl font-bold text-[#1a3b58] mb-4 balsamiq-font text-center">Lista de Convidados Confirmados</h3>
+                <div class="bg-white rounded-lg shadow-inner p-4 max-h-80 overflow-y-auto">
+                    <ul id="guestList" class="divide-y divide-gray-200"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Verifique se esta URL está correta e se o script foi implantado como um Aplicativo da Web com acesso público.
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxP16RA7dyRALgDhvyARSbbO1YwgAYOcFC-NMmI09aiWIDYWFSLQ8PiMrAUCSllWUND/exec'; 
+
+        const addGuestBtn = document.getElementById('addGuestBtn');
+        const additionalGuestsContainer = document.getElementById('additionalGuestsContainer');
+        const confirmForm = document.getElementById('confirmForm');
+        const guestListElement = document.getElementById('guestList');
+        const messageModal = document.getElementById('messageModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const guestNameInput = document.getElementById('guestName');
+
+        function showModal(title, message, isError = false, autoClose = false) {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            modalTitle.style.color = isError ? '#ef4444' : '#10b981';
+            messageModal.classList.remove('hidden');
+            if (autoClose) {
+                setTimeout(() => { messageModal.classList.add('hidden'); }, 2500);
+            }
+        }
+
+        closeModalBtn.onclick = () => messageModal.classList.add('hidden');
+
+        addGuestBtn.addEventListener('click', () => {
+            const newGuestField = document.createElement('div');
+            newGuestField.classList.add('relative', 'mt-3');
+            newGuestField.innerHTML = `
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                    <i class="ph ph-users text-gray-400"></i>
+                </span>
+                <input type="text" name="additionalGuest[]" placeholder="Nome do acompanhante"
+                       class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#4299e1] focus:border-transparent transition-colors duration-200">
+            `;
+            additionalGuestsContainer.appendChild(newGuestField);
+            salvarCampos();
+        });
+
+        function salvarCampos() {
+            const dados = {
+                mainGuest: guestNameInput.value.trim(),
+                additionalGuests: [...document.querySelectorAll('input[name="additionalGuest[]"]')].map(i => i.value.trim())
+            };
+            localStorage.setItem('dadosConfirmacao', JSON.stringify(dados));
+        }
+
+        function carregarCampos() {
+            const dadosSalvos = localStorage.getItem('dadosConfirmacao');
+            if (dadosSalvos) {
+                const { mainGuest, additionalGuests } = JSON.parse(dadosSalvos);
+                guestNameInput.value = mainGuest || '';
+                if (additionalGuests && additionalGuests.length) {
+                    // Remove o campo inicial e recria com os salvos
+                    additionalGuestsContainer.innerHTML = '<p class="text-gray-500 font-medium text-left">Acompanhantes:</p>';
+                    additionalGuests.forEach(nome => {
+                        const campo = document.createElement('div');
+                        campo.classList.add('relative', 'mt-3');
+                        campo.innerHTML = `
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                                <i class="ph ph-users text-gray-400"></i>
+                            </span>
+                            <input type="text" name="additionalGuest[]" value="${nome}" placeholder="Nome do acompanhante"
+                                   class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#4299e1] focus:border-transparent transition-colors duration-200">
+                        `;
+                        additionalGuestsContainer.appendChild(campo);
+                    });
+                }
+            }
+        }
+
+        document.addEventListener('input', salvarCampos);
+
+        async function fetchGuests() {
+            try {
+                // Adicionando console.log para inspecionar a URL e o status da resposta
+                console.log('Fetching guests from URL:', SCRIPT_URL);
+                const response = await fetch(SCRIPT_URL);
+                console.log('Response status:', response.status);
+                if (!response.ok) {
+                    throw new Error(`Erro na requisição: ${response.status} ${response.statusText}`);
+                }
+                const guests = await response.json();
+                guestListElement.innerHTML = '';
+                guests.forEach(guestData => {
+                    const mainGuestItem = document.createElement('li');
+                    mainGuestItem.classList.add('p-3', 'bg-white', 'hover:bg-gray-50', 'rounded-md', 'flex', 'items-center', 'space-x-3');
+                    mainGuestItem.innerHTML = `
+                        <i class="ph ph-user text-[#4299e1] text-xl"></i>
+                        <div class="flex-1">
+                            <span class="font-semibold text-gray-800">${guestData.mainGuest}</span>
+                            <span class="block text-sm text-gray-500"> (Confirmou em: ${formatDate(guestData.timestamp)})</span>
+                        </div>
+                    `;
+                    guestListElement.appendChild(mainGuestItem);
+                    if (guestData.additionalGuests?.length) {
+                        guestData.additionalGuests.forEach(additionalGuest => {
+                            const li = document.createElement('li');
+                            li.classList.add('p-3', 'bg-white', 'hover:bg-gray-50', 'rounded-md', 'ml-6', 'flex', 'items-center', 'space-x-3');
+                            li.innerHTML = `
+                                <i class="ph ph-users text-gray-400 text-xl"></i>
+                                <span class="text-gray-700 italic">${additionalGuest}</span>
+                            `;
+                            guestListElement.appendChild(li);
+                        });
+                    }
+                });
+            } catch (error) {
+                console.error('Erro na requisição GET:', error);
+                showModal('Erro de Conexão', 'Ocorreu um problema ao tentar conectar com o servidor. A causa mais comum é que o **link do Google Apps Script está incorreto** ou o script **não foi implantado corretamente como um Aplicativo da Web com acesso público**. Por favor, verifique a URL e as permissões de implantação.', true);
+            }
+        }
+        
+        confirmForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            showModal('Processando...', 'Sua confirmação está sendo enviada.', false);
+            const mainGuestName = guestNameInput.value.trim();
+            if (!mainGuestName) {
+                showModal('Erro', 'Por favor, digite o seu nome para confirmar a presença.', true, true);
+                return;
+            }
+            const additionalGuests = [...document.querySelectorAll('input[name="additionalGuest[]"]')]
+                .map(i => i.value.trim())
+                .filter(name => name !== '');
+            const newGuest = { mainGuest: mainGuestName, additionalGuests };
+            try {
+                // Adicionando console.log para inspecionar a URL e o status da resposta
+                console.log('Sending POST to URL:', SCRIPT_URL, 'with data:', newGuest);
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newGuest),
+                });
+                console.log('Response status:', response.status);
+                if (response.ok) {
+                    localStorage.removeItem('dadosConfirmacao');
+                    showModal('Sucesso!', 'Sua presença foi confirmada! Lembre-se do kit churrasco e refrigerante!', false, true);
+                    confirmForm.reset();
+                    fetchGuests();
+                } else {
+                    throw new Error(`Erro ao confirmar presença. Status: ${response.status}`);
+                }
+            } catch (error) {
+                console.error('Erro na requisição POST:', error);
+                showModal('Erro de Conexão', 'Ocorreu um problema ao tentar conectar com o servidor. A causa mais comum é que o **link do Google Apps Script está incorreto** ou o script **não foi implantado corretamente como um Aplicativo da Web com acesso público**. Por favor, verifique a URL e as permissões de implantação.', true, true);
+            }
+        });
+        
+        function formatDate(isoString) {
+            const date = new Date(isoString);
+            date.setHours(date.getHours() - 3);
+            return `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth()+1).padStart(2, '0')}/${date.getFullYear()}`;
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            carregarCampos();
+            fetchGuests();
+            setInterval(fetchGuests, 15000);
+        });
+    </script>
+</body>
+</html>
